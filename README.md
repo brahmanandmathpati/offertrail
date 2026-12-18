@@ -39,8 +39,8 @@ actually match your resume.
 ## 💡 The Solution
 
 **OfferTrail** is a simple web app that keeps every application in one place.
-You add a job, track its status, get follow-up reminders, and paste a job
-description to see how well your resume matches it.
+You add a job, track its status from Applied to Offer, and see how many
+applications are at each stage.
 
 **Category:** `#workplace-efficiency`
 
@@ -51,25 +51,23 @@ description to see how well your resume matches it.
 | 🔐 Secure login | Sign up and log in. Your data is private to you. |
 | ➕ Add jobs | Save the company, role, link, date applied, and notes. |
 | 🔄 Status board | Move each job through Applied → Interview → Offer → Rejected. |
-| ⏰ Follow-up reminders | See which applications need a follow-up today. |
-| 🤖 AI resume match | Paste a job description and get a match score, missing skills, and tips. |
-| 📊 Dashboard | See how many jobs you applied to, and how many reached each stage. |
+| 📊 Stage counts | See how many jobs you applied to, and how many are at each stage. Click a count to filter. |
+| ✏️ Edit and delete | Fix details or remove an application at any time. |
 
 ## 🖼️ Screenshots
 
-| Dashboard | Add Job | AI Resume Match |
-|---|---|---|
-| ![Dashboard](docs/dashboard.png) | ![Add Job](docs/add-job.png) | ![Match](docs/match.png) |
+| Dashboard | Add Job |
+|---|---|
+| ![Dashboard](docs/dashboard.png) | ![Add Job](docs/add-job.png) |
 
 > [Add your screenshots to a `docs/` folder and keep the file names above.]
 
 ## 🧰 Tech Stack
 
-- **Frontend:** [React + Vite + TypeScript]
-- **Hosting:** AWS Amplify Hosting
-- **Authentication:** Amplify Auth (Amazon Cognito)
-- **Database and API:** Amplify Data (AWS AppSync + Amazon DynamoDB)
-- **AI resume match:** [Amazon Bedrock model name]
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
+- **Hosting and backend:** AWS Amplify (new Amplify, `amplifygen3` CLI)
+- **Authentication:** Amplify Auth (email and password)
+- **Database:** Amplify database (PostgreSQL) with row-level security
 - **Tooling:** AWS Agent Toolkit with the Amplify skill
 
 ## 🏗️ Architecture
@@ -78,62 +76,60 @@ description to see how well your resume matches it.
    User (browser)
         |
         v
- AWS Amplify Hosting  <--  React app
+ Next.js app (hosted on AWS Amplify)
         |
-        +--> Amplify Auth (Cognito)      : sign up / log in
+        +--> Amplify Auth          : sign up / log in
         |
-        +--> Amplify Data (AppSync + DynamoDB) : jobs and statuses
-        |
-        +--> [Bedrock / AI function]     : resume match score
+        +--> Amplify database      : jobs table, each user sees only their own rows
 ```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18 or later
-- An AWS account
+- Node.js 22.12 or later
+- An AWS account and AWS CLI v2.35 or later, signed in (`aws configure`)
 - Git
 
 ### Run it locally
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/[YOUR_GITHUB_USERNAME]/offertrail.git
+git clone https://github.com/brahmanandmathpati/offertrail.git
 cd offertrail
 
 # 2. Install packages
-npm install
+npm ci
 
-# 3. Start your personal cloud sandbox (backend)
-npx ampx sandbox
-
-# 4. In a new terminal, start the app
-npm run dev
+# 3. Start the backend and the app locally
+aws amplifygen3 local run
 ```
 
-Open the local URL shown in the terminal (usually `http://localhost:5173`).
+Open the local URL shown in the terminal.
 
 ### Environment and secrets
-This project does **not** store any keys in the repo. Amplify creates the
-backend config when you run the sandbox. Never commit `.env` files or AWS keys.
+This project does **not** store any keys in the repo. Amplify provides the
+backend URL and public key when you run it locally and when you deploy.
+Never commit `.env` files, the `.secrets` folder, or AWS keys.
 
 ### Deploy
-1. Push the code to GitHub.
-2. In the AWS Amplify console, choose **Host web app** and connect this repo.
-3. Amplify builds and gives you a public URL.
+
+```bash
+# Deploy to the preview environment
+aws amplifygen3 deploy
+
+# Deploy to production
+aws amplifygen3 deploy --env production
+```
 
 ## 📁 Project Structure
 
 ```text
 offertrail/
-├── amplify/            # Backend: auth, data, and AI function
-│   ├── auth/
-│   ├── data/
-│   └── backend.ts
-├── src/                # Frontend code
-│   ├── components/
-│   ├── pages/
-│   └── main.tsx
+├── app/                # Next.js pages and global styles
+├── components/         # Login form, job form, and the tracker screen
+├── lib/                # Backend client and shared types
+├── migrations/         # SQL for the jobs table and its security rules
+├── amplify.jsonc       # Amplify app settings (auth and deploy)
 ├── docs/               # Screenshots and proof images
 ├── package.json
 └── README.md
@@ -158,7 +154,8 @@ deploying].
 
 ## 🗺️ Roadmap
 
-- [ ] Email reminders for follow-ups
+- [ ] Follow-up reminders
+- [ ] AI resume match: paste a job description and see how well a resume fits
 - [ ] Import jobs from a link
 - [ ] Interview notes for each application
 - [ ] Share progress with a mentor
