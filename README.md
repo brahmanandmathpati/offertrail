@@ -2,9 +2,10 @@
 
 # 🎯 OfferTrail
 
-**Track every job application in one place, from Applied to Offer.**
+**Fifty applications. One clear trail to your first offer.**
 
-A free, private job application tracker built for freshers who apply to 50+ jobs.
+A free, private job application tracker built for freshers.
+Track every application from Applied to Offer, and never miss a follow-up.
 
 [![Live app](https://img.shields.io/badge/Live%20app-offertrail--00wxih.amplify.app-2549e6?style=for-the-badge)](https://offertrail-00wxih.amplify.app)
 
@@ -15,6 +16,8 @@ A free, private job application tracker built for freshers who apply to 50+ jobs
 
 **[Open the app](https://offertrail-00wxih.amplify.app)** · **[Source code](https://github.com/brahmanandmathpati/offertrail)**
 
+![OfferTrail sign-in page](docs/sign-in.png)
+
 </div>
 
 ---
@@ -23,8 +26,8 @@ A free, private job application tracker built for freshers who apply to 50+ jobs
 
 - [The problem](#-the-problem)
 - [The solution](#-the-solution)
+- [Take a tour](#-take-a-tour)
 - [Features](#-features)
-- [Screenshots](#-screenshots)
 - [Tech stack](#-tech-stack)
 - [Architecture](#-architecture)
 - [Data model and security](#-data-model-and-security)
@@ -53,32 +56,69 @@ has had no reply for a week. Your data is private: only you can see your jobs.
 
 **Category:** `#workplace-efficiency`
 
+## 🎬 Take a tour
+
+<!--
+  Demo video: on GitHub, edit this file and drag the .mp4 into the editor.
+  GitHub uploads it and inserts a link here that plays inline.
+-->
+
+### 1. Sign up in under a minute
+
+The landing page shows what OfferTrail does, with a sample board. Switch to
+**Sign up**, enter your name, email and a password (at least 8 characters),
+and you're in. Returning users stay on **Log in**.
+
+### 2. See your whole job hunt on one dashboard
+
+![Dashboard](docs/dashboard.png)
+
+After signing in you get:
+
+- **A greeting by name** and a one-line summary of what to do next.
+- **Five stat cards:** Applications (plus this week's count), Interviews,
+  Offers, Response rate, and Follow-ups due.
+- **Stage filters** with live counts: All, Applied, Interview, Offer, Rejected.
+- **Sort** (newest first, oldest first, company A–Z) and a **Board / List** toggle.
+- **Search** across company, role and notes. Press <kbd>/</kbd> to jump to it.
+- A friendly empty state with an **Add your first job** button.
+
+### 3. Add a job
+
+![Add a job](docs/add-job.png)
+
+**Add job** opens a side panel:
+
+- **Company** and **Role** (required)
+- **Job link**: save the posting's URL, because postings often disappear before the interview
+- **Status**: Applied, Interview, Offer or Rejected, in one click
+- **Date applied**: defaults to today
+- **Notes** (up to 5,000 characters): referrals, test dates, interview questions
+
+### 4. Move it forward
+
+Drag a card to the next column on the **Board**, or change its status from
+the card's menu. Switch to **List** for a job-portal style view: results on
+the left, full details on the right, with an Applied → Interview → Offer
+progress tracker, the job link, and your notes. A job still at Applied after
+7 days gets a **Follow up** badge.
+
+### 5. Log out
+
+Click your initials in the top-right corner to see your account and log out.
+
 ## ✨ Features
 
 | | Feature | What it does |
 |---|---|---|
 | 🔐 | **Private accounts** | Sign up with email and password. The database itself makes sure each user sees only their own jobs. |
 | ➕ | **Add a job in seconds** | Company, role, job link, status, date applied and notes, in a slide-in panel. |
-| 🗂️ | **Board view** | One column per stage: Applied, Interview, Offer, Rejected. Drag a card to move it, or use its status menu (works on phones too). |
-| 📋 | **List view** | Results on the left and full details on the right, like a job portal: open the posting, see the progress steps, read your notes. |
+| 🗂️ | **Board view** | One column per stage. Drag a card to move it, or use its status menu (works on phones too). |
+| 📋 | **List view** | Results on the left and full details on the right, like a job portal. |
 | ⏰ | **Follow-up nudges** | Any job still at "Applied" after 7 days gets a **Follow up** badge and a tip to email the recruiter. |
-| 📊 | **Dashboard** | Total applications, this week's count, interviews, offers, response rate, and a pipeline bar across all stages. |
-| 🔎 | **Search, filter, sort** | Search by company, role, notes or job site (press <kbd>/</kbd>). Filter by stage, sort by date or company. |
-| 🌗 | **Dark mode and mobile** | Follows your system theme. Works on phones, tablets and desktops, and every control works with the keyboard. |
-
-## 📸 Screenshots
-
-<!--
-  Add screenshots to a docs/ folder with these names, then delete this comment
-  and the two lines that start with ">" below.
-
-| Sign in | Board view | List view |
-|---|---|---|
-| ![Sign in](docs/sign-in.png) | ![Board view](docs/board.png) | ![List view](docs/list.png) |
--->
-
-> Screenshots are coming soon. Until then, try the
-> [live app](https://offertrail-00wxih.amplify.app).
+| 📊 | **Dashboard** | Applications, this week's count, interviews, offers, response rate, and follow-ups due. |
+| 🔎 | **Search, filter, sort** | Search by company, role or notes, filter by stage, sort by date or company. |
+| 🌗 | **Dark mode and mobile** | Follows your system theme. Works on phones, tablets and desktops, and with the keyboard. |
 
 ## 🧰 Tech stack
 
@@ -92,7 +132,7 @@ has had no reply for a week. Your data is private: only you can see your jobs.
 | Local development | Amplify Gen 3 local stack in Docker |
 | Tooling | AWS Agent Toolkit with the Amplify skill |
 
-No extra UI libraries: the icons are inline SVG and the dialogs use the
+No extra UI libraries: the icons are inline SVG and the panels use the
 browser's built-in `<dialog>` element.
 
 ## 🧱 Architecture
@@ -227,6 +267,7 @@ offertrail/
 ├── lib/
 │   └── backend.ts          # Amplify client, Job types, friendly error messages
 ├── migrations/             # SQL: jobs table, row level security, policies
+├── docs/                   # Screenshots used in this README
 ├── amplify.jsonc           # Amplify app settings (deploy and sign-in)
 ├── next.config.ts          # Passes the backend URL and publishable key to the browser
 └── package.json
