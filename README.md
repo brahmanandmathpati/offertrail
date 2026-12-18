@@ -2,169 +2,286 @@
 
 # 🎯 OfferTrail
 
-**Track every job application in one place. Know how well your resume fits before you apply.**
+**Track every job application in one place, from Applied to Offer.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open-brightgreen)]([YOUR_AMPLIFY_URL])
-[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch-red)]([YOUR_VIDEO_URL])
-[![Built with AWS Amplify](https://img.shields.io/badge/Built%20with-AWS%20Amplify-FF9900)](https://aws.amazon.com/amplify/)
+A free, private job application tracker built for freshers who apply to 50+ jobs.
+
+[![Live app](https://img.shields.io/badge/Live%20app-offertrail--00wxih.amplify.app-2549e6?style=for-the-badge)](https://offertrail-00wxih.amplify.app)
+
+[![Built with AWS Amplify](https://img.shields.io/badge/Built%20with-AWS%20Amplify%20Gen%203-FF9900)](https://aws.amazon.com/amplify/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000)](https://nextjs.org/)
 [![Hackathon](https://img.shields.io/badge/Hackathon-Amplify%20Your%20Ideas-232F3E)](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
+
+**[Open the app](https://offertrail-00wxih.amplify.app)** · **[Source code](https://github.com/brahmanandmathpati/offertrail)**
 
 </div>
 
 ---
 
-## 📌 Table of Contents
-- [The Problem](#-the-problem)
-- [The Solution](#-the-solution)
+## 📌 Contents
+
+- [The problem](#-the-problem)
+- [The solution](#-the-solution)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
-- [Tech Stack](#-tech-stack)
+- [Tech stack](#-tech-stack)
 - [Architecture](#-architecture)
-- [Getting Started](#-getting-started)
-- [Project Structure](#-project-structure)
-- [How I Used the AWS Agent Toolkit](#-how-i-used-the-aws-agent-toolkit)
-- [Hackathon Submission Details](#-hackathon-submission-details)
+- [Data model and security](#-data-model-and-security)
+- [Run it locally](#-run-it-locally)
+- [Deploy](#-deploy)
+- [Project structure](#-project-structure)
+- [How I used the AWS Agent Toolkit](#-how-i-used-the-aws-agent-toolkit)
+- [Hackathon submission](#-hackathon-submission)
 - [Roadmap](#-roadmap)
 - [Author](#-author)
 
 ---
 
-## 😩 The Problem
+## 😩 The problem
 
-Freshers often apply to 50+ jobs. Each one has a different link, deadline, and
-status. Most people use scattered notes, Excel sheets, or their email inbox.
-Applications get lost, follow-ups are missed, and it is hard to know which jobs
-actually match your resume.
+A fresher's job hunt means dozens of applications, each with its own link,
+date and status. They end up scattered across notes, spreadsheets and email.
+Postings disappear before the interview, follow-ups get forgotten, and it is
+hard to see what is actually working.
 
-## 💡 The Solution
+## 💡 The solution
 
-**OfferTrail** is a simple web app that keeps every application in one place.
-You add a job, track its status from Applied to Offer, and see how many
-applications are at each stage.
+**OfferTrail** keeps every application in one place. Add a job in seconds,
+move it across a board as it progresses, and get a nudge when an application
+has had no reply for a week. Your data is private: only you can see your jobs.
 
 **Category:** `#workplace-efficiency`
 
 ## ✨ Features
 
-| Feature | What it does |
+| | Feature | What it does |
+|---|---|---|
+| 🔐 | **Private accounts** | Sign up with email and password. The database itself makes sure each user sees only their own jobs. |
+| ➕ | **Add a job in seconds** | Company, role, job link, status, date applied and notes, in a slide-in panel. |
+| 🗂️ | **Board view** | One column per stage: Applied, Interview, Offer, Rejected. Drag a card to move it, or use its status menu (works on phones too). |
+| 📋 | **List view** | Results on the left and full details on the right, like a job portal: open the posting, see the progress steps, read your notes. |
+| ⏰ | **Follow-up nudges** | Any job still at "Applied" after 7 days gets a **Follow up** badge and a tip to email the recruiter. |
+| 📊 | **Dashboard** | Total applications, this week's count, interviews, offers, response rate, and a pipeline bar across all stages. |
+| 🔎 | **Search, filter, sort** | Search by company, role, notes or job site (press <kbd>/</kbd>). Filter by stage, sort by date or company. |
+| 🌗 | **Dark mode and mobile** | Follows your system theme. Works on phones, tablets and desktops, and every control works with the keyboard. |
+
+## 📸 Screenshots
+
+<!--
+  Add screenshots to a docs/ folder with these names, then delete this comment
+  and the two lines that start with ">" below.
+
+| Sign in | Board view | List view |
+|---|---|---|
+| ![Sign in](docs/sign-in.png) | ![Board view](docs/board.png) | ![List view](docs/list.png) |
+-->
+
+> Screenshots are coming soon. Until then, try the
+> [live app](https://offertrail-00wxih.amplify.app).
+
+## 🧰 Tech stack
+
+| Layer | Technology |
 |---|---|
-| 🔐 Secure login | Sign up and log in. Your data is private to you. |
-| ➕ Add jobs | Save the company, role, link, date applied, and notes. |
-| 🔄 Status board | Move each job through Applied → Interview → Offer → Rejected. |
-| 📊 Stage counts | See how many jobs you applied to, and how many are at each stage. Click a count to filter. |
-| ✏️ Edit and delete | Fix details or remove an application at any time. |
+| Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
+| Hosting | AWS Amplify Gen 3 (`aws amplifygen3` in the AWS CLI), free Basic plan |
+| Sign-in | Amplify Gen 3 auth: email and password |
+| Database | Amplify Gen 3 managed PostgreSQL, with row level security |
+| Data access | Amplify Gen 3 Data API through `@aws-amplifygen3/backend-client-js` |
+| Local development | Amplify Gen 3 local stack in Docker |
+| Tooling | AWS Agent Toolkit with the Amplify skill |
 
-## 🖼️ Screenshots
+No extra UI libraries: the icons are inline SVG and the dialogs use the
+browser's built-in `<dialog>` element.
 
-| Dashboard | Add Job |
-|---|---|
-| ![Dashboard](docs/dashboard.png) | ![Add Job](docs/add-job.png) |
-
-> [Add your screenshots to a `docs/` folder and keep the file names above.]
-
-## 🧰 Tech Stack
-
-- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
-- **Hosting and backend:** AWS Amplify (new Amplify, `amplifygen3` CLI)
-- **Authentication:** Amplify Auth (email and password)
-- **Database:** Amplify database (PostgreSQL) with row-level security
-- **Tooling:** AWS Agent Toolkit with the Amplify skill
-
-## 🏗️ Architecture
+## 🧱 Architecture
 
 ```text
-   User (browser)
-        |
-        v
- Next.js app (hosted on AWS Amplify)
-        |
-        +--> Amplify Auth          : sign up / log in
-        |
-        +--> Amplify database      : jobs table, each user sees only their own rows
+            Browser
+               │
+               ▼
+   ┌───────────────────────────┐
+   │  Next.js app              │   hosted on AWS Amplify Gen 3
+   │  (offertrail-00wxih...)   │
+   └─────────────┬─────────────┘
+                 │  publishable key + the user's sign-in token
+                 ▼
+   ┌───────────────────────────┐
+   │  Amplify Gen 3 backend    │
+   │   ├─ /auth   sign up, log in, sessions
+   │   └─ Data API  → PostgreSQL  (jobs table)
+   └───────────────────────────┘
+        Row level security: every query only sees
+        the rows whose owner_id is the signed-in user
 ```
 
-## 🚀 Getting Started
+## 🔒 Data model and security
+
+One table, `public.jobs`, defined in [`migrations/`](migrations):
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | bigint | Primary key |
+| `owner_id` | text | Set automatically to the signed-in user |
+| `company` | text | Required, 1–200 characters |
+| `role` | text | Required, 1–200 characters |
+| `link` | text | Optional job posting URL |
+| `status` | text | `applied`, `interview`, `offer` or `rejected` |
+| `date_applied` | date | Defaults to today |
+| `notes` | text | Optional |
+| `created_at` | timestamptz | Set automatically |
+
+**How the data stays private**
+
+- **Row level security** is on, with one policy each for select, insert,
+  update and delete. Each one allows a row only when
+  `owner_id = auth.uid()`. Signed-out visitors get no access at all.
+- **Only the publishable key reaches the browser.** It identifies the app, not
+  a user, and grants nothing on its own. Row level security decides what each
+  user can read and write.
+- **No secrets in the repo.** `.env*`, `.secrets/` (the local database
+  password) and `amplify.local.json` are git-ignored, and so is the build
+  output `.amplify/`.
+
+## 🚀 Run it locally
 
 ### Prerequisites
-- Node.js 22.12 or later
-- An AWS account and AWS CLI v2.35 or later, signed in (`aws configure`)
+
+- [Node.js](https://nodejs.org/) 22.12 or later
+- [Docker Desktop](https://docs.docker.com/get-docker/), running (the local
+  backend runs in Docker)
+- [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html),
+  latest version (it includes `aws amplifygen3`)
 - Git
 
-### Run it locally
+### Steps
 
 ```bash
-# 1. Clone the repo
+# 1. Get the code
 git clone https://github.com/brahmanandmathpati/offertrail.git
 cd offertrail
 
 # 2. Install packages
 npm ci
 
-# 3. Start the backend and the app locally
+# 3. Start the local backend (database + sign-in) and the app together
 aws amplifygen3 local run
 ```
 
-Open the local URL shown in the terminal.
+`local run` starts the backend in Docker, creates the `jobs` table from
+`migrations/`, and starts the Next.js dev server. Open the URL it prints
+(for example `http://localhost:3002`) and create an account. Local accounts
+and data stay on your machine.
 
-### Environment and secrets
-This project does **not** store any keys in the repo. Amplify provides the
-backend URL and public key when you run it locally and when you deploy.
-Never commit `.env` files, the `.secrets` folder, or AWS keys.
+> **Tip:** use the URL that `local run` prints. The local backend only accepts
+> sign-ins from the dev server it started, so another port shows
+> "Failed to fetch".
 
-### Deploy
+Useful commands:
 
 ```bash
-# Deploy to the preview environment
-aws amplifygen3 deploy
-
-# Deploy to production
-aws amplifygen3 deploy --env production
+aws amplifygen3 local stop        # stop the local backend (keeps your data)
+aws amplifygen3 local migration create --description "add a column"   # a new schema change
+aws amplifygen3 local migration apply                                 # apply it
 ```
 
-## 📁 Project Structure
+## 🚢 Deploy
+
+```bash
+# Check that the app builds
+npm run build
+
+# Deploy to the preview environment (the default)
+aws amplifygen3 deploy
+
+# When preview looks right, deploy to production
+aws amplifygen3 deploy -e production
+```
+
+Each deploy builds the app on AWS, applies any new files in `migrations/`
+to that environment's database, and prints the URL to open.
+
+## 📁 Project structure
 
 ```text
 offertrail/
-├── app/                # Next.js pages and global styles
-├── components/         # Login form, job form, and the tracker screen
-├── lib/                # Backend client and shared types
-├── migrations/         # SQL for the jobs table and its security rules
-├── amplify.jsonc       # Amplify app settings (auth and deploy)
-├── docs/               # Screenshots and proof images
-├── package.json
-└── README.md
+├── app/
+│   ├── layout.tsx          # Page shell, fonts, title
+│   ├── page.tsx            # Home page
+│   └── globals.css         # Design tokens (colours, light/dark), shared styles
+├── components/
+│   ├── offertrail-app.tsx  # Checks sign-in, shows sign-in page or dashboard
+│   ├── auth-form.tsx       # Sign-in / sign-up page
+│   ├── dashboard.tsx       # Loads jobs; filters, search, sort, views
+│   ├── navbar.tsx          # Top bar: search, Add job, account menu
+│   ├── stats-row.tsx       # Stat cards and pipeline bar
+│   ├── job-board.tsx       # Board view with drag and drop
+│   ├── job-list.tsx        # List view with details panel
+│   ├── job-card.tsx        # Board card, list card, details panel
+│   ├── job-form.tsx        # Add / edit panel
+│   ├── dialogs.tsx         # Confirm dialog and toast messages
+│   ├── company-logo.tsx    # Company initials tile
+│   ├── status.ts           # Stage labels, colours, date helpers
+│   └── icons.tsx           # Inline SVG icons and the logo
+├── lib/
+│   └── backend.ts          # Amplify client, Job types, friendly error messages
+├── migrations/             # SQL: jobs table, row level security, policies
+├── amplify.jsonc           # Amplify app settings (deploy and sign-in)
+├── next.config.ts          # Passes the backend URL and publishable key to the browser
+└── package.json
 ```
 
-## 🧪 How I Used the AWS Agent Toolkit
+## 🧪 How I used the AWS Agent Toolkit
 
-I installed the **Amplify skill** in the AWS Agent Toolkit and used it to build
-this app. It helped me with [setting up auth, creating the data model, and
-deploying].
+I built OfferTrail with the **Amplify skill** from the AWS Agent Toolkit. It
+helped me:
 
+- choose **Amplify Gen 3** for a new full-stack Next.js app,
+- add email-and-password sign-in and a PostgreSQL database with
+  `aws amplifygen3 local init --type fullstack`,
+- write the `jobs` table as a migration with row level security and an
+  owner-only policy for each operation,
+- run the whole stack locally in Docker with `aws amplifygen3 local run`, and
+- deploy it to Amplify Gen 3 hosting with `aws amplifygen3 deploy`.
+
+<!-- Add a screenshot as docs/agent-toolkit-proof.png, then uncomment:
 ![Agent Toolkit proof](docs/agent-toolkit-proof.png)
+-->
 
-## 🏆 Hackathon Submission Details
+## 🏆 Hackathon submission
 
-- **Hackathon:** Amplify Your Ideas (AWS Builder Center)
-- **Category tag:** `#workplace-efficiency`
-- **Live app:** [YOUR_AMPLIFY_URL]
-- **Demo video (under 3 minutes):** [YOUR_VIDEO_URL]
-- **Article:** [YOUR_BUILDER_CENTER_ARTICLE_URL]
-- **Original work:** Built from scratch for this hackathon and not published before.
+| | |
+|---|---|
+| **Hackathon** | [Amplify Your Ideas](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas) (AWS Builder Center) |
+| **Category** | `#workplace-efficiency` |
+| **Live app** | https://offertrail-00wxih.amplify.app |
+| **Source code** | https://github.com/brahmanandmathpati/offertrail |
+| **Demo video** (under 3 minutes) | Coming soon <!-- TODO: add the video link --> |
+| **Article** | Coming soon <!-- TODO: add the Builder Center article link --> |
+| **Original work** | Built from scratch for this hackathon and not published before. |
 
-## 🗺️ Roadmap
+## 🧭 Roadmap
 
-- [ ] Follow-up reminders
-- [ ] AI resume match: paste a job description and see how well a resume fits
-- [ ] Import jobs from a link
-- [ ] Interview notes for each application
+- [x] Sign-in with private, per-user data
+- [x] Board and list views with drag and drop
+- [x] In-app follow-up nudges
+- [ ] Email reminders for follow-ups
+- [ ] AI resume match: paste a job description and see how well your resume fits
+- [ ] Import a job from its posting link
+- [ ] Export applications to CSV
 - [ ] Share progress with a mentor
 
 ## 👤 Author
 
 **Brahmanand Mathpati**
 Final-year B.Tech CSE student
+
 [LinkedIn](https://www.linkedin.com/in/brahmanand-mathpati-b7a0a6334) · [Portfolio](https://brahmanand.mathpati.dev) · [GitHub](https://github.com/brahmanandmathpati)
+
+## 📄 License
+
+[Apache License 2.0](LICENSE)
 
 ---
 
