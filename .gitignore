@@ -155,3 +155,18 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# --- Next.js ---
+/.pnp
+.pnp.*
+*.pem
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Amplify Gen 3: never commit local state, secrets or build output ---
+.secrets/
+amplify.local.json
+/.amplify/
+
+/amplify.local.json
