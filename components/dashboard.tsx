@@ -19,6 +19,14 @@ type Sort = "newest" | "oldest" | "company";
 const VIEW_KEY = "offertrail:view";
 const COLUMNS = "id, company, role, link, status, date_applied, notes, created_at";
 
+function fetchJobs() {
+  return backend()
+    .from("jobs")
+    .select(COLUMNS)
+    .order("date_applied", { ascending: false })
+    .order("id", { ascending: false });
+}
+
 export function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,24 +44,28 @@ export function Dashboard({ user, onSignOut }: { user: User; onSignOut: () => vo
   const notify = useCallback((text: string, tone: ToastMsg["tone"] = "success") => setToast({ id: Date.now(), text, tone }), []);
   const clearToast = useCallback(() => setToast(null), []);
 
-  const load = useCallback(async () => {
-    const { data, error } = await backend()
-      .from("jobs")
-      .select(COLUMNS)
-      .order("date_applied", { ascending: false })
-      .order("id", { ascending: false });
+  const applyResult = useCallback((result: Awaited<ReturnType<typeof fetchJobs>>) => {
     setLoading(false);
-    if (error) {
-      setLoadError(friendlyError(error));
+    if (result.error) {
+      setLoadError(friendlyError(result.error));
       return;
     }
     setLoadError("");
-    setJobs((data ?? []) as Job[]);
+    setJobs((result.data ?? []) as Job[]);
   }, []);
 
+  const load = useCallback(async () => applyResult(await fetchJobs()), [applyResult]);
+
+  // First load (state is set in the promise callback, not in the effect body).
   useEffect(() => {
-    load();
-  }, [load]);
+    let live = true;
+    fetchJobs().then((result) => {
+      if (live) applyResult(result);
+    });
+    return () => {
+      live = false;
+    };
+  }, [applyResult]);
 
   function changeView(v: View) {
     setView(v);

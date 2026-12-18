@@ -15,9 +15,18 @@ export function OfferTrailApp() {
     setUser(data?.session?.user ?? null);
   }, []);
 
+  // Check the session once on load (state is set in the promise callback, not in the effect body).
   useEffect(() => {
-    refreshSession();
-  }, [refreshSession]);
+    let live = true;
+    backend()
+      .auth.getSession()
+      .then(({ data }) => {
+        if (live) setUser(data?.session?.user ?? null);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   async function signOut() {
     await backend().auth.signOut();
